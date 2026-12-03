@@ -13,8 +13,10 @@ const V_ICON = {
   truck: '<path d="M8 32V17h18v15M26 23h8l5 6v3H26"/><circle cx="15" cy="34" r="3"/><circle cx="33" cy="34" r="3"/>',
 };
 const T_ICON = {
-  wallet: '<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 11h18M16 15h2"/>', p
-  home: '<path d="M4 11l8-7 8 7v9H4z"/>', invest: '<path d="M7 19v-7M12 19V5M17 19v-10"/>',rofile: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>',
+  wallet: '<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 11h18M16 15h2"/>',
+  home: '<path d="M4 11l8-7 8 7v9H4z"/>',
+  invest: '<path d="M7 19v-7M12 19V5M17 19v-10"/>',
+  profile: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>',
 };
 
 async function api(path, body) {
