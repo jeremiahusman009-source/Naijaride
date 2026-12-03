@@ -25,7 +25,7 @@ const VEHICLES = [
 ];
 const CHECKIN_REWARD = 50;
 const REFERRAL_BONUS = 350;
-const MIN_DEPOSIT = 1000;
+const MIN_DEPOSIT = 5000;
 const MIN_WITHDRAW = 15000;
 const WITHDRAW_DAY = 8;       // withdrawals are open only on this day of every month (Lagos time)
 const MAX_ACCOUNTS = 2;      // saved bank accounts per person
@@ -293,7 +293,7 @@ const routes = {
 
   'POST /api/login': (req, res, b, ip) => {
     limit('li:' + ip, 15, 600000);
-    const id = String(b.id || '').trim();
+    const id = String(b.id || b.phoneOrEmail || b.phone || b.email || '').trim();
     let u;
     if (id.includes('@')) u = get('SELECT * FROM users WHERE email=?', id.toLowerCase());
     else { try { u = get('SELECT * FROM users WHERE phone=?', normPhone(id)); } catch { u = null; } }
