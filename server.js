@@ -252,7 +252,7 @@ function overview(u0) {
     streak: u.last_checkin && now - u.last_checkin < 2 * DAY ? u.streak || 0 : 0,
     nextCheckin, nextPayout,
     referral: {
-      code: u.ref_code, link: `${PUBLIC_URL}/app?ref=${u.ref_code}`, bonus: REFERRAL_BONUS, trigger: REFERRAL_TRIGGER,
+      code: u.ref_code, link: `${PUBLIC_URL}/app?ref=${u.ref_code}`,
       count: get('SELECT COUNT(*) c FROM users WHERE referred_by=?', u.id).c,
       earned: get(`SELECT COALESCE(SUM(amount),0) s FROM tx WHERE user_id=? AND type='referral' AND status='done'`, u.id).s,
     },
@@ -266,7 +266,7 @@ function overview(u0) {
 
 const routes = {
   'GET /api/config': () => ({
-    vehicles: VEHICLES, reward: CHECKIN_REWARD, referralBonus: REFERRAL_BONUS, bank: BANK, minDeposit: MIN_DEPOSIT,
+    vehicles: VEHICLES, reward: CHECKIN_REWARD, bank: BANK, minDeposit: MIN_DEPOSIT,
     minWithdraw: MIN_WITHDRAW, withdrawDay: WITHDRAW_DAY, maxAccounts: MAX_ACCOUNTS,
     inviteRequired: !!INVITE_CODE, paystack: !!PAYSTACK_KEY, support: SUPPORT,
   }),
@@ -293,7 +293,7 @@ const routes = {
 
   'POST /api/login': (req, res, b, ip) => {
     limit('li:' + ip, 15, 600000);
-    const id = String(b.id || b.phoneOrEmail || b.phone || b.email || '').trim();
+    const id = String(b.id || '').trim();
     let u;
     if (id.includes('@')) u = get('SELECT * FROM users WHERE email=?', id.toLowerCase());
     else { try { u = get('SELECT * FROM users WHERE phone=?', normPhone(id)); } catch { u = null; } }
