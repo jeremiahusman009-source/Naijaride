@@ -259,8 +259,9 @@ function overview(u0) {
     accounts: all('SELECT id, bank, account_number AS accountNumber, account_name AS accountName FROM bank_accounts WHERE user_id=? ORDER BY id', u.id),
     withdraw: { open: withdrawOpen(), next: nextWithdraw(), nextPretty: prettyDay(nextWithdraw()), min: MIN_WITHDRAW, day: WITHDRAW_DAY },
     // Deposits that are not confirmed yet are NOT shown in the wallet.
-    history: all(`SELECT id,type,title,amount,status,created FROM tx WHERE user_id=? AND status!='rejected'
-                  AND NOT (type='deposit' AND status='pending') ORDER BY id DESC LIMIT 50`, u.id),
+   history: all(`SELECT id,type,title,amount,status,created FROM tx
+              WHERE user_id=? AND status!='rejected'
+              ORDER BY id DESC LIMIT 50`, u.id),
   };
 }
 
